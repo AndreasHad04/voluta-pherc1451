@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOLUTA PHerc. 1451, a first automatic unrolling</title>
+<meta name="description" content="A closed Herculaneum scroll unrolled by computer from its CT scan, first pass: 82 turns, a strip of 4.1 m. Not finished, 13 % of the papyrus is missing and sheets still jump in places.">
+<meta property="og:title" content="VOLUTA PHerc. 1451, a first automatic unrolling">
+<meta property="og:description" content="82 turns of a closed Herculaneum scroll laid flat by computer. A first pass, not finished: 13 % of the papyrus is missing and sheets still jump in places. Zoom in, click for scan coordinates.">
+<meta property="og:image" content="https://andreashad04.github.io/voluta-pherc1451/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://andreashad04.github.io/voluta-pherc1451/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23c9b48a' stroke-width='5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23c9b48a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>VOLUTA PHerc. 1451</h1>
+  <p id="sub">first automatic pass, not finished: 82 turns, 13 % of the papyrus missing</p>
+  <nav><a href="unroll/" title="Roll the closed scroll open with a slider">Unroll</a><a href="film/" title="The closed scroll rolls open, 44 seconds">Film</a><button type="button" id="about-open">About</button></nav>
+  <form id="tools" autocomplete="off">
+    <label title="How strongly the ink map is laid over the papyrus">Ink <input id="ink" type="range" min="0" max="100" value="85"></label>
+    <label><input id="scan" type="checkbox" checked> Papyrus</label>
+    <label hidden title="Smaller sheets that carry the number of a turn, laid over it about where they sit in the scroll"><input id="second" type="checkbox"> Second<span class="wide">&nbsp;layers</span></label>
+    <label hidden title="Violet: runs over a hole. Yellow: stretched. Orange: the number may be wrong"><input id="doubt" type="checkbox"> Doubtful<span class="wide">&nbsp;places</span></label>
+    <label><span class="wide">Go to</span><input id="goto" type="text" placeholder="turn, or z y x" size="13" enterkeyhint="go" aria-label="Go to a turn, or to z y x"></label>
+    <span id="step"><button type="button" id="prev" title="One turn further out (left arrow)">&larr;</button><button type="button" id="next" title="One turn further in (right arrow)">&rarr;</button></span>
+  </form>
+</header>
+<div id="view"></div>
+<div id="ruler"><i></i><span></span></div>
+<div id="key" hidden><i class="v"></i>over a hole <i class="y"></i>stretched <i class="o"></i>number in doubt</div>
+<div id="card" hidden></div>
+<div id="note" role="status"></div>
+<div id="where"></div>
+<div id="strip"></div>
+<section id="about" hidden>
+  <div>
+    <button id="about-close" aria-label="Close">Close</button>
+    <h2>What you see</h2>
+    <p>PHerc. 1451 is a carbonised papyrus scroll from Herculaneum that is still rolled up. A voluta is one turn of a rolled papyrus. This is its X-ray scan, unrolled by computer from the outside to the core. It is a first pass and not finished: 13 % of the papyrus is on none of the turns, and in places a turn jumps onto the next sheet. The outermost turn is on the left and the core on the right. The strip is 4.1 m long and 13.8 cm tall.</p>
+    <p>Every sheet was found and numbered automatically. Nobody traced a surface or marked a point by hand for it. The papyrus is the scan itself in grey, its fibres run across and up and down.</p>
+    <p>The dark strokes are the ink map of a public ink model, read where these sheets lie. It is what a model sees, not a reading, and nobody has edited it.</p>
+    <h2>Using it</h2>
+    <p>Scroll or pinch to zoom, drag to move, arrow keys go from turn to turn. Click anywhere for the turn, the place in the scan, the mesh and a link to that exact view. Type a turn number or a scan coordinate (z y x, full resolution) to jump there.</p>
+    <p>"Second layers" lays 114 smaller sheets over the strip. They carry the number of a turn that already has a larger sheet there. On the strip they can lie a few millimetres beside their true place, the coordinates of a click are right. "Doubtful places" has three colours. Violet: the turn runs on over a hole where no sheet was found (5.9 % of the area). Yellow: stretched (1.8 %). Orange: the winding model contradicts the number of the turn (9.4 %).</p>
+    <h2>How far to trust it</h2>
+    <p>13 % of the papyrus has no turn within 77 um. Of the fibres people followed by hand in this scroll, 41.8 % of the length keeps its number within a quarter of a turn on the 85 held out ones and 45.3 % on the others. None of them went into this unrolling. Sheets that are pressed together are where it goes wrong most. Look at the spot in the scan before you build on it.</p>
+    <p id="links"><a href="https://github.com/AndreasHad04/voluta-pherc1451">Meshes, method and numbers on GitHub</a></p>
+    <p class="small">Scan: Vesuvius Challenge and EduceLab, volume 20260319101107. Winding model v3: Vesuvius Challenge team. Ink model: The public Studio ink model. Zoom: OpenSeadragon.</p>
+  </div>
+</section>
+<script src="openseadragon.min.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>
