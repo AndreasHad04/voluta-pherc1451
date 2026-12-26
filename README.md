@@ -22,7 +22,7 @@ from the scan and the models, faults included. The colours, the light and the ta
 
 PHerc. 1451 is a carbonised papyrus scroll from Herculaneum, and it is still rolled up. A voluta is one turn of a rolled papyrus.
 Sheets are usually traced by hand or from a hand set seed, piece by piece. I wanted to know what happens when a computer counts all sheets of a whole scroll at
-once, without a traced surface, a seed or a point set by hand, and where that breaks.
+once, without a traced surface or a seed, and where that breaks. The only thing set by hand is the centre line of the scroll, a file of the Vesuvius Challenge.
 
 ## What I tried
 
@@ -41,7 +41,7 @@ once, without a traced surface, a seed or a point set by hand, and where that br
    it steep steps between two sheets.
 6. **Ink.** The public Studio ink model reads the layers around every turn. Nobody has edited what it found.
 
-What goes in besides the scan are the winding model and the centre line of the scroll. The code follows under MIT in January.
+What goes in besides the scan are the winding model and the centre line of the scroll, set by hand, that the Vesuvius Challenge publishes. The code follows under MIT in January.
 
 ## What came out
 
@@ -81,20 +81,23 @@ has a sheet on both sides.
 So 58 % of the length of the held out fibres still fails. Part of that is the test: the hand points run anywhere in the thickness of a sheet, and nobody knows yet how close
 to 100 % a perfect unrolling would come.
 
-**Places by lot, gone through one by one.** The seed was written down first, then 20 windows of 5 x 5 mm across the scroll were drawn by lot over all turns and heights. In each
-window every line was followed enlarged, about 34 of them, and the list was closed before the marks of the set were opened. The last two rows are measured by a program in the
+**Places by lot, gone through one by one, twice.** The seed was written down first, then 20 windows of 5 x 5 mm across the scroll were drawn by lot over all turns and heights. In each
+window every line was followed enlarged, about 34 of them, and the list was closed before the marks of the set were opened. Then every line was pulled
+straight and gone through again without the first list, and where the two lists differ I looked a third time. The last two rows are measured by a program in the
 same windows: where does a line stay 19 um or more away from all papyrus for 0.3 mm or more?
 
 | the same 20 windows | before the cut | after the cut |
 |---|---|---|
 | line followed | 296 cm | 285 cm |
-| jumps onto a neighbouring sheet | 60 | 24 |
-| jumps without a mark | 4 | 2 |
+| jumps onto a neighbouring sheet | 50 | 19 |
+| folds cut short | 18 | 14 |
+| both kinds without a mark | 13 | 10 |
 | runs off the papyrus, measured | 152 | 122 |
 | line in these runs | 7.2 cm | 5.6 cm |
 
-So a jump is left about every 12 cm. At 23 more places the papyrus is pressed so hard that no border between the sheets can be seen, those are not counted. Some will
-have been missed: in the piece of the picture above a second look found one jump and four runs off the papyrus that the first had passed over. Somebody else may count a few more or less.
+So there is a jump or a fold cut short about every 9 cm. At 23 more places the papyrus is pressed so hard that no border between the sheets can be seen, those are not counted.
+One look does not find them all: the first had 47 of the 68 before the cut, the second 51, and 30 are in both lists. If each look misses by chance, that makes about
+80 before the cut and 40 after it. `by_lot.csv` has every place with its coordinates in the scan. Somebody else may count a few more or less.
 
 **My own tests.** They are quick and they are mine, so read them with care.
 
@@ -143,9 +146,16 @@ The [strip](https://huggingface.co/datasets/GreenTomato5/herculaneum-strips) of 
 | `pictures/` | every turn and second layer as a picture, 38 um a pixel, papyrus with the ink over it. Row r, column c of the mesh is pixel (4c, 4r) |
 | `ink/` | the ink map alone, same size |
 | `turns.csv` | area, first and last plane, marks and second layers of every turn |
+| `by_lot.csv` | the 68 jumps and cut folds in the 20 windows drawn by lot: place in the scan, which look found it, whether it is still in this version and whether a mark stands within 0.15 mm of it |
 | `locate.py`, `centre.csv` | which turns a point or a segment lies on, and the centre line it uses for the winding number |
 
 All sheets lie upright (high z is the top of the scroll) and are seen from the inner side.
+
+## Changes
+
+- **26 December 2026.** The 20 windows drawn by lot were gone through a second time. The first count was too low: the table has what both looks found together, 33 places after the cut, 10 of them
+  without a mark, where it said 24 jumps and 2. Before the cut it is 68, where it said 60. Folds cut short are counted now too. `by_lot.csv` is new, the text names the centre line as the one thing set by hand,
+  and where torn edges overlap a click on the page gives the turn that is seen there. The meshes are the same.
 
 ## Licence and credits
 
