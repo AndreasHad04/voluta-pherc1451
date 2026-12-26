@@ -8,6 +8,7 @@
   const full = p => p.map(v => Math.round(v * mul + off))
   const box = v => ({ step: P.step, ...v, W: v.w * 16 / P.shrink, H: v.h * 16 / P.shrink })
   const turns = Object.entries(P.turns).map(([t, v]) => box({ ...v, t: +t, name: 't' + t.padStart(3, '0') })).sort((a, b) => b.t - a.t)
+  const shown = [...turns].sort((a, b) => Math.abs(a.t % 2) - Math.abs(b.t % 2))      // where torn edges overlap the strip shows the even turn
   const byNumber = Object.fromEntries(turns.map(v => [v.t, v]))
   const LOW = turns[turns.length - 1].t, HIGH = turns[0].t
   const extra = X ? X.sheets.map(box) : []
@@ -73,7 +74,7 @@
 
   const over = (v, x, y) => x >= v.x && x <= v.x + v.W && y >= v.y && y <= v.y + v.H
   async function find(x, y) {                          // with the second layers switched on they lie on top
-    for (const v of [...($('second').checked ? extra : []), ...turns]) {
+    for (const v of [...($('second').checked ? extra : []), ...shown]) {
       if (!over(v, x, y)) continue
       const p = place(v, await coords(v), x, y)
       if (p) return { v, p, x, y }
