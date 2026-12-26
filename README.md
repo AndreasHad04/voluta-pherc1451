@@ -166,3 +166,5 @@ All sheets lie upright (high z is the top of the scroll) and are seen from the i
 
 Scripts: MIT. Meshes and pictures: CC BY-NC 4.0, because they come from the scans of the Vesuvius Challenge.
 Scan, centre line and hand traced fibres: Vesuvius Challenge and EduceLab. Winding surface model v3: Sean Johnson and the Vesuvius Challenge team. Ink model: Priyank Aranke (Studio). Fibre test: Abd Elilah Tauil. The page uses OpenSeadragon.
+
+This work was supported by computing time awarded on the Aphroditi infrastructure of the High Performance Computing and AI Facility of The Cyprus Institute under project ID p423.
