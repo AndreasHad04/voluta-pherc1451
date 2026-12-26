@@ -38,7 +38,7 @@ window,turn,kind,z,y,x,found_by_look,in_this_version,marked
 15,t010,jump,30005,9320,9650,both,yes,yes
 15,t011,jump,30005,9425,9270,2,cut out,
 15,t011,jump,30005,9228,9706,both,yes,yes
-15,t019,fold cut short,30005,8646,10572,both,yes,yes
+15,t019,fold cut short,30005,8646,10572,both,yes,no
 16,t031,jump,29529,11348,11768,both,yes,yes
 17,t065,jump,57033,12918,6338,2,yes,no
 17,t067,fold cut short,57033,13078,6212,both,yes,yes
@@ -47,7 +47,7 @@ window,turn,kind,z,y,x,found_by_look,in_this_version,marked
 17,t074,jump,57033,12902,8004,both,cut out,
 17,t075,jump,57033,13493,6458,both,cut out,
 17,t079,jump,57033,13096,7312,both,yes,yes
-17,t081,fold cut short,57033,13440,7760,2,yes,yes
+17,t081,fold cut short,57033,13440,7760,2,yes,no
 17,t082,fold cut short,57033,13528,7855,both,yes,yes
 18,t053,jump,31469,6190,8858,both,cut out,
 0,t069,jump,38981,9842,3402,1,cut out,

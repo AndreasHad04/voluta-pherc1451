@@ -91,7 +91,7 @@ same windows: where does a line stay 19 um or more away from all papyrus for 0.3
 | line followed | 296 cm | 285 cm |
 | jumps onto a neighbouring sheet | 50 | 19 |
 | folds cut short | 18 | 14 |
-| both kinds without a mark | 13 | 10 |
+| both kinds without a mark | 23 | 12 |
 | runs off the papyrus, measured | 152 | 122 |
 | line in these runs | 7.2 cm | 5.6 cm |
 
@@ -146,16 +146,17 @@ The [strip](https://huggingface.co/datasets/GreenTomato5/herculaneum-strips) of 
 | `pictures/` | every turn and second layer as a picture, 38 um a pixel, papyrus with the ink over it. Row r, column c of the mesh is pixel (4c, 4r) |
 | `ink/` | the ink map alone, same size |
 | `turns.csv` | area, first and last plane, marks and second layers of every turn |
-| `by_lot.csv` | the 68 jumps and cut folds in the 20 windows drawn by lot: place in the scan, which look found it, whether it is still in this version and whether a mark stands within 0.15 mm of it |
+| `by_lot.csv` | the 68 jumps and cut folds in the 20 windows drawn by lot: place in the scan, which look found it, whether it is still in this version and whether the set marks it (the nearest grid point is marked, or one within 0.15 mm) |
 | `locate.py`, `centre.csv` | which turns a point or a segment lies on, and the centre line it uses for the winding number |
 
 All sheets lie upright (high z is the top of the scroll) and are seen from the inner side.
 
 ## Changes
 
-- **26 December 2026.** The 20 windows drawn by lot were gone through a second time. The first count was too low: the table has what both looks found together, 33 places after the cut, 10 of them
+- **26 December 2026.** The 20 windows drawn by lot were gone through a second time. The first count was too low: the table has what both looks found together, 33 places after the cut, 12 of them
   without a mark, where it said 24 jumps and 2. Before the cut it is 68, where it said 60. Folds cut short are counted now too. `by_lot.csv` is new, the text names the centre line as the one thing set by hand,
   and where torn edges overlap a click on the page gives the turn that is seen there. The meshes are the same.
+- **26 December 2026, a correction.** The number of places without a mark is 12, not 10: I had read the marks of a set that was not published. Before the cut it is 23, not 13, because those marks came from the wrong set too.
 
 ## Licence and credits
 
