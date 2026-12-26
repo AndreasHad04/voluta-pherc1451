@@ -1,0 +1,18 @@
+window,turn,z,y,x,look_3,look_4
+0,t074,38982,9927,2998,jump,jump
+0,t075,38982,10185,2999,"through air, same sheet","through air, same sheet"
+2,t072,21594,10509,13852,nothing,nothing
+2,t080,21594,10541,14158,fold cut short,fold cut short
+2,t081,21594,9843,15144,jump,jump
+7,t074,33058,15192,9226,"through air, same sheet","through air, same sheet"
+7,t077,33058,15721,8957,smooth case or holder,nothing
+8,t040,56870,10623,5937,"through air, same sheet",jump
+8,t045,56870,10871,5665,"through air, same sheet","through air, same sheet"
+8,t062,56870,11540,5206,fold cut short,fold cut short
+8,t075,56870,11916,4904,nothing,nothing
+12,t061,47762,12746,8603,nothing,nothing
+14,t076,16850,10831,14005,"through air, same sheet","through air, same sheet"
+16,t068,29530,11197,13299,nothing,nothing
+17,t060,57034,12403,6627,"through air, same sheet","through air, same sheet"
+18,t055,31470,6086,8837,jump,jump
+18,t055,31470,6278,9712,nothing,nothing

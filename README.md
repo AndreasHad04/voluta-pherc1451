@@ -1,7 +1,7 @@
 # VOLUTA PHerc. 1451: an automatic unrolling, 82 turns with ink, first pass
 
 **This is a first automatic pass, not a finished scroll.** 13 % of the papyrus is on none of the turns (12 % when the smaller
-second layers count too). In places a turn jumps onto the neighbouring sheet, 5.9 % of the surface runs over holes where
+second layers count too). A turn jumps onto the neighbouring sheet or cuts a fold short about once on every 3 cm of line ([how I counted](#how-i-measured)), 5.9 % of the surface runs over holes where
 no sheet was found, 1.8 % is stretched, and on 9.4 % the number of the turn is in doubt. The last three are marked,
 node by node. Look at the spot in the scan before you build on it.
 
@@ -95,9 +95,11 @@ same windows: where does a line stay 19 um or more away from all papyrus for 0.3
 | runs off the papyrus, measured | 152 | 122 |
 | line in these runs | 7.2 cm | 5.6 cm |
 
-So there is a jump or a fold cut short about every 9 cm. At 23 more places the papyrus is pressed so hard that no border between the sheets can be seen, those are not counted.
+So the list has a jump or a fold cut short about every 9 cm. At 23 more places the papyrus is pressed so hard that no border between the sheets can be seen, those are not counted.
 One look does not find them all: the first had 47 of the 68 before the cut, the second 51, and 30 are in both lists. If each look misses by chance, that makes about
-80 before the cut and 40 after it. `by_lot.csv` has every place with its coordinates in the scan. Somebody else may count a few more or less.
+80 before the cut and 40 after it, and this is what stood here at first. The 40 were too low.
+On 26 December two programs that do not know the list searched the same lines, one by the scan and the winding model, one by the direction of the fibres. At 17 places both pointed at something that no look had marked. I mixed these 17 with 34 others and went through all of them twice more without names. At 5 of the 17 both looks saw a jump or a cut fold, at 1 more one of them did. Of 20 places drawn by lot none was a jump or a cut fold for either look. The two programs together had found only 3 of the 33 on the list, so most of what they do not find is missing on the list as well. That makes about 90 jumps and cut folds on the 285 cm, one every 3 cm or so. The margin is wide (50 to 230), because only 3 places were found both ways. `by_lot_search.csv` has the 17 places with both answers.
+`by_lot.csv` has every place on the list with its coordinates in the scan. Somebody else may count a few more or less.
 
 **My own tests.** They are quick and they are mine, so read them with care.
 
@@ -147,6 +149,7 @@ The [strip](https://huggingface.co/datasets/GreenTomato5/herculaneum-strips) of 
 | `ink/` | the ink map alone, same size |
 | `turns.csv` | area, first and last plane, marks and second layers of every turn |
 | `by_lot.csv` | the 68 jumps and cut folds in the 20 windows drawn by lot: place in the scan, which look found it, whether it is still in this version and whether the set marks it (the nearest grid point is marked, or one within 0.15 mm) |
+| `by_lot_search.csv` | the 17 places of the later search in the same windows: window, turn, place in the scan (level 0), what each of the two looks saw |
 | `locate.py`, `centre.csv` | which turns a point or a segment lies on, and the centre line it uses for the winding number |
 
 All sheets lie upright (high z is the top of the scroll) and are seen from the inner side.
@@ -157,6 +160,7 @@ All sheets lie upright (high z is the top of the scroll) and are seen from the i
   without a mark, where it said 24 jumps and 2. Before the cut it is 68, where it said 60. Folds cut short are counted now too. `by_lot.csv` is new, the text names the centre line as the one thing set by hand,
   and where torn edges overlap a click on the page gives the turn that is seen there. The meshes are the same.
 - **26 December 2026, a correction.** The number of places without a mark is 12, not 10: I had read the marks of a set that was not published. Before the cut it is 23, not 13, because those marks came from the wrong set too.
+- **26 December 2026, a third search.** Two programs searched the same 20 windows. I expect about 90 jumps and cut folds there now, not 40. `by_lot_search.csv` is new. The meshes are the same.
 
 ## Licence and credits
 
