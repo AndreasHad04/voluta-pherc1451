@@ -140,36 +140,48 @@
     if (!v) return note(`There are turns ${LOW} to ${HIGH}`)
     viewer.viewport.fitBounds(scan.imageToViewportRectangle(v.x - 40, v.y - 260, v.W + 80, v.H + 330))
   }
-  async function toPoint(z, y, x, zoom, name) {        // nearest kept node of all turns
+  async function nearest(z, y, x, list) {              // on every turn near by the closest kept node, then the closest place between the nodes around it
+    let near = []
+    for (const v of list) {
+      if (z < v.z[0] - 300 || z > v.z[1] + 300) continue
+      const c = await coords(v), n = cols(v), px = v.step / P.shrink
+      let d = Infinity, m = -1
+      for (let k = 0; k < c.length; k += 3) {
+        if (c[k] < 0) continue
+        const e = (c[k] - z) ** 2 + (c[k + 1] - y) ** 2 + (c[k + 2] - x) ** 2
+        if (e < d) [d, m] = [e, k]
+      }
+      if (m >= 0) near.push({ v, c, px, d, p: [c[m], c[m + 1], c[m + 2]], x: v.x + m / 3 % n * px, y: v.y + Math.floor(m / 3 / n) * px })
+    }
+    const reach = Math.sqrt(Math.min(...near.map(b => b.d))) + 1000 * P.shrink / P.um       // one millimetre more than the closest node
+    near = near.filter(b => Math.sqrt(b.d) <= reach)
+    for (const b of near) {
+      for (const s of [8, 64]) {                       // eighths of a node, then 64ths
+        const x0 = b.x, y0 = b.y
+        for (let i = -8; i <= 8; i++) {
+          for (let j = -8; j <= 8; j++) {
+            const q = place(b.v, b.c, x0 + j * b.px / s, y0 + i * b.px / s)
+            const d = q ? (q[0] - z) ** 2 + (q[1] - y) ** 2 + (q[2] - x) ** 2 : Infinity
+            if (d < b.d) Object.assign(b, { d, p: q, x: x0 + j * b.px / s, y: y0 + i * b.px / s })
+          }
+        }
+      }
+    }
+    return near.sort((a, b) => a.d - b.d)
+  }
+  async function toPoint(z, y, x, zoom, name) {
     note('Looking for that place')
     ;[z, y, x] = [z, y, x].map(v => (v - off) / mul)
     const want = [...turns, ...extra].filter(v => v.name.replace(/^t0*/, '') === String(name))
     if (want.length && want[0].name.length > 4) await seconds(true)
-    let best = { d: Infinity }
-    for (const v of want.length ? want : turns) {
-      if (z < v.z[0] - 300 || z > v.z[1] + 300) continue
-      const c = await coords(v), n = cols(v)
-      for (let k = 0; k < c.length; k += 3) {
-        if (c[k] < 0) continue
-        const d = (c[k] - z) ** 2 + (c[k + 1] - y) ** 2 + (c[k + 2] - x) ** 2
-        if (d < best.d) best = { d, v, i: Math.floor(k / 3 / n), j: k / 3 % n, p: [c[k], c[k + 1], c[k + 2]] }
-      }
-    }
-    if (!best.v) return note('No sheet at that height')
-    const px = best.v.step / P.shrink, f = { v: best.v, p: best.p, x: best.v.x + best.j * px, y: best.v.y + best.i * px }
-    const c = await coords(f.v), x0 = f.x, y0 = f.y
-    for (let a = -8; a <= 8; a++) {                    // between the kept nodes
-      for (let b = -8; b <= 8; b++) {
-        const q = place(f.v, c, x0 + b * px / 8, y0 + a * px / 8)
-        const d = q ? (q[0] - z) ** 2 + (q[1] - y) ** 2 + (q[2] - x) ** 2 : Infinity
-        if (d < best.d) Object.assign(f, { p: q, x: x0 + b * px / 8, y: y0 + a * px / 8 }), best.d = d
-      }
-    }
+    const [f, g] = await nearest(z, y, x, want.length ? want : turns)
+    if (!f) return note('No sheet at that height')
     viewer.viewport.zoomTo(zoom || scan.imageToViewportZoom(1), null, true)
     viewer.viewport.panTo(toView(f.x, f.y), true)
     show(f)
-    const mm = Math.sqrt(best.d) * P.um / P.shrink / 1000
-    note(mm < 0.6 ? title(f.v) : `The nearest sheet, turn ${f.v.t}, is ${mm.toFixed(1)} mm away`)
+    const mm = Math.sqrt(f.d) * P.um / P.shrink / 1000
+    const also = g && (Math.sqrt(g.d) - Math.sqrt(f.d)) * P.um / P.shrink < 30 ? `, turn ${g.v.t} is right beside it` : ''
+    note(mm < 0.6 ? title(f.v) + also : `The nearest sheet, turn ${f.v.t}, is ${mm.toFixed(1)} mm away`)
   }
   $('tools').addEventListener('submit', e => {
     e.preventDefault()
