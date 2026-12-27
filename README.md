@@ -63,6 +63,7 @@ plane in the middle of the scroll.*
   1.5 times (1.8 %), 4 the number is in doubt (9.4 %): the winding model contradicts it, or the place lies beside a cut
   or where the surface slants across the layers.
 - **The numbers of the turns** grow outwards by one and start at 8. The first one is only the innermost sheet I found, so they are names and not a count from the centre.
+- **Where they don't hold.** Below plane 31,500 the turns 20 to 61 go on as another sheet. A turn should be about equally long at every height, but there they're as short as a turn one or two further in. So their numbers are one or two too high down there. If you use these turns, keep to the part above. The next version mends it.
 - **Ink.** The ink is what a model sees. It is not a reading, it also marks some fibres and cracks, and no papyrologist has looked at it.
 
 ## How I measured
