@@ -127,6 +127,8 @@ middle and 0.50 at the lowest, and none fits better anywhere else.
 - **Look around.** The [page](https://andreashad04.github.io/voluta-pherc1451/) goes from the whole strip down to single fibres. Lay the second layers over it, switch the
   doubtful places on, click a spot to get its turn, its place in the scan and a link to that view, or type a scan coordinate
   and land on the sheet there. The [second page](https://andreashad04.github.io/voluta-pherc1451/unroll/) opens the closed scroll with a slider, turn by turn.
+  Until 28 December 2026 that second page gave places with z and y counted from the other end. If you noted a place there, take z = 61,000 - z
+  and y = 19,000 - y. The first page, the meshes and the tables were right.
 - **Open a turn in VC3D**, or in any tool that takes a published segment. Every folder in `turns/` is a plain tifxyz on
   the 2.399 um volume 20260319101107, in full resolution coordinates. `mark.tif` beside it says for every node what stands behind it.
 - **Find out where your own segment lies.** `python locate.py turns my_segment` lists the turns it lies on, so you see if it changes
