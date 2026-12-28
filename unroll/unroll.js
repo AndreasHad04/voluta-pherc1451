@@ -322,14 +322,48 @@ float d1 = max(dot(N, L1), 0.), d2 = max(dot(N, L2), 0.), rim = pow(1. - max(dot
     let k = A.findIndex(p => p[0] > z);
     k = lim(k < 0 ? A.length - 1 : k, 1, A.length - 1);
     const f = lim((z - A[k - 1][0]) / (A[k][0] - A[k - 1][0]), 0, 1)
-    return { turn: t.t, z: Math.round(z), y: Math.round(g(1) + A[k - 1][1] * (1 - f) + A[k][1] * f), x: Math.round(g(0) + A[k - 1][2] * (1 - f) + A[k][2] * f) }
+    return { turn: t.t, at: [r - t.y, col - t.x], size: [t.h, t.w], z: Math.round(P.flip ? P.flip[0] - z : z), y: Math.round(P.flip ? P.flip[1] - g(1) - A[k - 1][1] * (1 - f) - A[k][1] * f : g(1) + A[k - 1][1] * (1 - f) + A[k][1] * f), x: Math.round(g(0) + A[k - 1][2] * (1 - f) + A[k][2] * f) }
   }
+  // this page keeps every 16th row and about every 12th column of a turn, a place between them is only right to a tenth of a millimetre, and the next sheet is as near as that.
+  // The finer files of the strip page have every node, they are fetched for the turn that is clicked
+  const base = P.page || '../', finer = {};
+  let scan = null, clicks = 0
+  const every = t => finer[t] ||= (async () => {
+    const r = await get(`${base}fine/t${String(t).padStart(3, '0')}.bin.gz`, 3);
+    if (!r.ok) return null
+    let b = await r.arrayBuffer()
+    const h = new Uint8Array(b, 0, 2)
+    if (h[0] === 0x1f && h[1] === 0x8b) { if (typeof DecompressionStream === 'undefined') return null
+    b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() }
+    const [m, n] = new Uint16Array(b, 0, 2), u = new Uint8Array(b, 4), s = m * n, c = new Int16Array(3 * s)
+    for (let q = 0; q < 3; q++) for (let k = 0; k < s; k++) { const e = u[2 * q * s + k] | u[(2 * q + 1) * s + k] << 8, left = k % n > 0, up = k >= n, i = 3 * k + q;
+    c[i] = (e >> 1 ^ -(e & 1)) + (left ? c[i - 3] : 0) + (up ? c[i - 3 * n] : 0) - (left && up ? c[i - 3 * n - 3] : 0) }
+    return { c, m, n, mark: u.subarray(6 * s) }
+  })().catch(() => { delete finer[t];
+  return null })
+  const exactly = async m => { const g = await every(m.turn);
+  scan ||= await fetch(`${base}turns.json`).then(r => r.json()).catch(() => null)
+  if (!g || !scan || g.m !== m.size[0] || g.n !== m.size[1]) return null
+  const i = Math.max(0, Math.min(Math.floor(m.at[0]), g.m - 2)), j = Math.max(0, Math.min(Math.floor(m.at[1]), g.n - 2)), f = Math.max(0, Math.min(1, m.at[0] - i)), h = Math.max(0, Math.min(1, m.at[1] - j)), four = [[i, j, (1 - f) * (1 - h)], [i, j + 1, (1 - f) * h], [i + 1, j, f * (1 - h)], [i + 1, j + 1, f * h]].filter(q => g.mark[q[0] * g.n + q[1]]);
+  if (!four.length) { let best = [];                  // a hole: the nearest node of the turn that has papyrus
+  for (let a = Math.max(0, i - 20); a < Math.min(g.m, i + 21); a++) for (let b = Math.max(0, j - 20); b < Math.min(g.n, j + 21); b++) { const d = Math.hypot(a - m.at[0], b - m.at[1]);
+  if (g.mark[a * g.n + b] && !(best[2] <= d)) best = [a, b, d] }
+  if (!best.length) return null
+  const k = 3 * (best[0] * g.n + best[1]);
+  return Object.assign([0, 1, 2].map(q => Math.round(g.c[k + q] * (scan.mul || 1) + (scan.off || 0))), { hole: true }) }
+  const all = four.length === 4 ? four : [[...four.sort((a, b) => b[2] - a[2])[0].slice(0, 2), 1]], p = [0, 1, 2].map(q => all.reduce((s, [a, b, w]) => s + w * g.c[3 * (a * g.n + b) + q], 0));
+  return p.map(v => Math.round(v * (scan.mul || 1) + (scan.off || 0))) }
   const card = (e, m) => { const k = $('card');
   if (!m) { k.hidden = true;
   return } k.hidden = false;
   k.querySelector('b').textContent = `Turn ${m.turn}`;
-  k.querySelector('span').textContent = `z ${m.z}  y ${m.y}  x ${m.x}`;
-  k.querySelector('a').href = `${P.page || '../'}#z=${m.z}&y=${m.y}&x=${m.x}&zoom=60&ink=85&turn=${m.turn}`;
+  const mine = ++clicks, link = () => `${P.page || '../'}#z=${m.z}&y=${m.y}&x=${m.x}&zoom=60&ink=85&turn=${m.turn}`;
+  k.querySelector('span').textContent = `about z ${m.z}  y ${m.y}  x ${m.x}`;
+  exactly(m).then(q => { if (!q || mine !== clicks) return
+  [m.z, m.y, m.x] = q;
+  k.querySelector('span').textContent = `${q.hole ? 'A hole. Its nearest edge: ' : ''}z ${m.z}  y ${m.y}  x ${m.x}`;
+  k.querySelector('a').href = link() });
+  k.querySelector('a').href = `${link()}&about=1`;
   k.style.left = lim(e.clientX + 12, 8, innerWidth - 236) + 'px';
   k.style.top = lim(e.clientY - 24, 60, innerHeight - 190) + 'px' }
 
