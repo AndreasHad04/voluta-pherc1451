@@ -1,6 +1,6 @@
-# VOLUTA PHerc. 1451: an automatic unrolling, 82 turns with ink, first pass
+# VOLUTA PHerc. 1451: 82 turns with ink, first pass
 
-**This is a first automatic pass, not a finished scroll.** 13 % of the papyrus is on none of the turns (12 % when the smaller
+**This is a first pass, not a finished scroll.** 13 % of the papyrus is on none of the turns (12 % when the smaller
 second layers count too). A turn jumps onto the neighbouring sheet or cuts a fold short about once on every 3 cm of line ([how I counted](#how-i-measured)), 5.9 % of the surface runs over holes where
 no sheet was found, 1.8 % is stretched, and on 9.4 % the number of the turn is in doubt. The last three are marked,
 node by node. Look at the spot in the scan before you build on it.
@@ -84,7 +84,7 @@ to 100 % a perfect unrolling would come.
 
 **Places by lot, gone through one by one, twice.** The seed was written down first, then 20 windows of 5 x 5 mm across the scroll were drawn by lot over all turns and heights. In each
 window every line was followed enlarged, about 34 of them, and the list was closed before the marks of the set were opened. Then every line was pulled
-straight and gone through again without the first list, and where the two lists differ I looked a third time. The last two rows are measured by a program in the
+straight and gone through again without the first list, and where the two lists differ the places were looked at a third time. The last two rows are measured by a program in the
 same windows: where does a line stay 19 um or more away from all papyrus for 0.3 mm or more?
 
 | the same 20 windows | before the cut | after the cut |
@@ -134,7 +134,6 @@ middle and 0.50 at the lowest, and none fits better anywhere else.
 - **Find out where your own segment lies.** `python locate.py turns my_segment` lists the turns it lies on, so you see if it changes
   sheet on the way. `python locate.py turns 30620 6003 9827` does the same for one point, and `--csv numbers.csv` writes a winding number for every
   node. Two pieces of one sheet fit together, two sheets on top of each other differ by one.
-- **Tell me where it jumps.** Open an issue with the place, and I will mend it in the next version.
 
 The meshes alone are in the [release](https://github.com/AndreasHad04/voluta-pherc1451/releases/latest) as two zips, the film in 4K beside them.
 
