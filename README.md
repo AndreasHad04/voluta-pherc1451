@@ -1,6 +1,6 @@
-# VOLUTA PHerc. 1451: 82 turns with ink, first pass
+# VOLUTA PHerc. 1451: 82 turns with ink
 
-**This is a first pass, not a finished scroll.** 13 % of the papyrus is on none of the turns (12 % when the smaller
+**This isn't a finished scroll.** 13 % of the papyrus is on none of the turns (12 % when the smaller
 second layers count too). A turn jumps onto the neighbouring sheet or cuts a fold short about once on every 3 cm of line ([how I counted](#how-i-measured)), 5.9 % of the surface runs over holes where
 no sheet was found, 1.8 % is stretched, and on 9.4 % the number of the turn is in doubt. The last three are marked,
 node by node. Look at the spot in the scan before you build on it.
@@ -11,7 +11,7 @@ node by node. Look at the spot in the scan before you build on it.
 Below, the framed piece from near, 6.9 cm wide. In colour what this set doubts itself: violet lies over a hole, yellow is stretched, orange is
 where the number is in doubt. A place without colour can be wrong too. The dark strokes are the output of an ink model. In the lower half of most turns there is hardly any ink. I do not know whether none is there or the reading misses it. Of the outermost turns (75 and up) only shreds are left.*
 
-The strip in the browser, nothing to install: <https://andreashad04.github.io/voluta-pherc1451/>
+The strip in the browser: <https://andreashad04.github.io/voluta-pherc1451/>
 
 [![The closed scroll rolls open, the film](figures/film.jpg)](https://andreashad04.github.io/voluta-pherc1451/film/)
 
@@ -64,7 +64,7 @@ plane in the middle of the scroll.*
   or where the surface slants across the layers.
 - **The numbers of the turns** grow outwards by one and start at 8. The first one is only the innermost sheet I found, so they are names and not a count from the centre.
 - **Where they don't hold.** A crack goes through the scroll at about plane 34,900. Below it the numbers of the turns 20 to 51 are one too high, so take one off there. The turns up to 19 and 55 to 62 are right. For 52 to 54 and for everything from 63 on I found no number that holds below the crack, use those only above it. The next version mends it.
-- **Ink.** The ink is what a model sees. It is not a reading, it also marks some fibres and cracks, and no papyrologist has looked at it.
+- **Ink.** The ink comes from a model. It is not a reading, it also marks some fibres and cracks, and no papyrologist has looked at it.
 
 ## How I measured
 
@@ -82,7 +82,7 @@ has a sheet on both sides.
 So 58 % of the length of the held out fibres still fails. Part of that is the test: the hand points run anywhere in the thickness of a sheet, and nobody knows yet how close
 to 100 % a perfect unrolling would come.
 
-**Places by lot, gone through one by one, twice.** The seed was written down first, then 20 windows of 5 x 5 mm across the scroll were drawn by lot over all turns and heights. In each
+**Places at random, gone through one by one, twice.** The seed was written down first, then 20 windows of 5 x 5 mm across the scroll were drawn at random over all turns and heights. In each
 window every line was followed enlarged, about 34 of them, and the list was closed before the marks of the set were opened. Then every line was pulled
 straight and gone through again without the first list, and where the two lists differ the places were looked at a third time. The last two rows are measured by a program in the
 same windows: where does a line stay 19 um or more away from all papyrus for 0.3 mm or more?
@@ -99,7 +99,7 @@ same windows: where does a line stay 19 um or more away from all papyrus for 0.3
 So the list has a jump or a fold cut short about every 9 cm. At 23 more places the papyrus is pressed so hard that no border between the sheets can be seen, those are not counted.
 One look does not find them all: the first had 47 of the 68 before the cut, the second 51, and 30 are in both lists. If each look misses by chance, that makes about
 80 before the cut and 40 after it, and this is what stood here at first. The 40 were too low.
-On 26 December two programs that do not know the list searched the same lines, one by the scan and the winding model, one by the direction of the fibres. At 17 places both pointed at something that no look had marked. I mixed these 17 with 34 others and went through all of them twice more without names. At 5 of the 17 both looks saw a jump or a cut fold, at 1 more one of them did. Of 20 places drawn by lot none was a jump or a cut fold for either look. The two programs together had found only 3 of the 33 on the list, so most of what they do not find is missing on the list as well. That makes about 90 jumps and cut folds on the 285 cm, one every 3 cm or so. The margin is wide (50 to 230), because only 3 places were found both ways. `by_lot_search.csv` has the 17 places with both answers.
+On 26 December two programs that do not know the list searched the same lines, one by the scan and the winding model, one by the direction of the fibres. At 17 places both pointed at something that no look had marked. I mixed these 17 with 34 others and went through all of them twice more without names. At 5 of the 17 both looks saw a jump or a cut fold, at 1 more one of them did. Of 20 places drawn at random none was a jump or a cut fold for either look. The two programs together had found only 3 of the 33 on the list, so most of what they do not find is missing on the list as well. That makes about 90 jumps and cut folds on the 285 cm, one every 3 cm or so. The margin is wide (50 to 230), because only 3 places were found both ways. `by_lot_search.csv` has the 17 places with both answers.
 `by_lot.csv` has every place on the list with its coordinates in the scan. Somebody else may count a few more or less.
 
 **My own tests.** They are quick and they are mine, so read them with care.
@@ -150,7 +150,7 @@ The [strip](https://huggingface.co/datasets/GreenTomato5/herculaneum-strips) of 
 | `pictures/` | every turn and second layer as a picture, 38 um a pixel, papyrus with the ink over it. Row r, column c of the mesh is pixel (4c, 4r) |
 | `ink/` | the ink map alone, same size |
 | `turns.csv` | area, first and last plane, marks and second layers of every turn |
-| `by_lot.csv` | the 68 jumps and cut folds in the 20 windows drawn by lot: place in the scan, which look found it, whether it is still in this version and whether the set marks it (the nearest grid point is marked, or one within 0.15 mm) |
+| `by_lot.csv` | the 68 jumps and cut folds in the 20 windows drawn at random: place in the scan, which look found it, whether it is still in this version and whether the set marks it (the nearest grid point is marked, or one within 0.15 mm) |
 | `by_lot_search.csv` | the 17 places of the later search in the same windows: window, turn, place in the scan (level 0), what each of the two looks saw |
 | `locate.py`, `centre.csv` | which turns a point or a segment lies on, and the centre line it uses for the winding number |
 
@@ -158,7 +158,7 @@ All sheets lie upright (high z is the top of the scroll) and are seen from the i
 
 ## Changes
 
-- **26 December 2026.** The 20 windows drawn by lot were gone through a second time. The first count was too low: the table has what both looks found together, 33 places after the cut, 12 of them
+- **26 December 2026.** The 20 windows drawn at random were gone through a second time. The first count was too low: the table has what both looks found together, 33 places after the cut, 12 of them
   without a mark, where it said 24 jumps and 2. Before the cut it is 68, where it said 60. Folds cut short are counted now too. `by_lot.csv` is new, the text names the centre line as the one thing set by hand,
   and where torn edges overlap a click on the page gives the turn that is seen there. The meshes are the same.
 - **26 December 2026, a correction.** The number of places without a mark is 12, not 10: I had read the marks of a set that was not published. Before the cut it is 23, not 13, because those marks came from the wrong set too.
