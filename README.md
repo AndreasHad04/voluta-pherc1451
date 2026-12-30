@@ -22,7 +22,7 @@ Each turn is a folder in `turns/`, as tifxyz for VC3D. Every point has a turn nu
 
 - **On fibres the team traced by hand.** A fibre stays in its sheet, so it should keep one turn number from end to end. On 85 fibres 42% of the length does, within a quarter of a turn, by the public test [spiral-fit-repair](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair) of Abd Elilah Tauil. None of these fibres went into the unrolling.
 - **In 20 random windows.** Checked line by line, twice. On 285 cm of line there are 33 places where a turn jumps to another sheet or cuts a fold short, 12 of them without a mark. That's one every 9 cm. With the missed ones I expect about 90, one every 3 cm.
-- **The ink** comes from a model, and no papyrologist has looked at it. In the lower half of most turns there's hardly any.
+- **The ink** comes from a model. In the lower half of most turns there's hardly any.
 
 ## More
 

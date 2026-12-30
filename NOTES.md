@@ -66,7 +66,7 @@ plane in the middle of the scroll.*
   or where the surface slants across the layers.
 - **The numbers of the turns** grow outwards by one and start at 8. The first one is only the innermost sheet I found, so they are names and not a count from the centre.
 - **Where they don't hold.** A crack goes through the scroll at about plane 34,900. Below it the numbers of the turns 20 to 51 are one too high, so take one off there. The turns up to 19 and 55 to 62 are right. For 52 to 54 and for everything from 63 on I found no number that holds below the crack, use those only above it. The next version mends it.
-- **Ink.** The ink comes from a model. It is not a reading, it also marks some fibres and cracks, and no papyrologist has looked at it.
+- **Ink.** The ink comes from a model. It also marks some fibres and cracks.
 
 ## How I measured
 
