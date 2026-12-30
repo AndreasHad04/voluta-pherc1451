@@ -13,7 +13,19 @@
 <meta property="og:url" content="https://andreashad04.github.io/voluta-pherc1451/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23c9b48a' stroke-width='5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23c9b48a'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<script>
+// when the style or the programs don't come over a bad line the page is asked for again, four times
+let missing = false
+function lost() {
+  if (missing) return
+  missing = true
+  const n = +(sessionStorage.lost || 0)
+  sessionStorage.lost = n + 1
+  if (n < 4) setTimeout(() => location.reload(), 500 * 2 ** n)
+}
+addEventListener('load', () => missing || sessionStorage.removeItem('lost'))
+</script>
+<link rel="stylesheet" href="style.css" onerror="lost()">
 </head>
 <body>
 <header>
@@ -52,7 +64,8 @@
     <p class="small">Scan: Vesuvius Challenge and EduceLab, volume 20260319101107. Winding model v3: Vesuvius Challenge team. Ink model: The public Studio ink model. Zoom: OpenSeadragon.</p>
   </div>
 </section>
-<script src="openseadragon.min.js"></script>
-<script src="viewer.js?v=281228"></script>
+<script src="openseadragon.min.js" onerror="lost()"></script>
+<script src="again.js?v=9f3d45" onerror="lost()"></script>
+<script src="viewer.js?v=281228" onerror="lost()"></script>
 </body>
 </html>
