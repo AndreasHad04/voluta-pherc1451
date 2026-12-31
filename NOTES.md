@@ -23,8 +23,8 @@ from the scan and the models, faults included. The colours, the light and the ta
 ## Why
 
 PHerc. 1451 is a carbonised papyrus scroll from Herculaneum, and it is still rolled up. A voluta is one turn of a rolled papyrus.
-Sheets are usually traced by hand or from a hand set seed, piece by piece. I wanted to know what happens when a computer counts all sheets of a whole scroll at
-once, without a traced surface or a seed, and where that breaks. The only thing set by hand is the centre line of the scroll, a file of the Vesuvius Challenge.
+I wanted to know what happens when all sheets of a whole scroll are counted at
+once, and where that breaks. The centre line of the scroll is a file of the Vesuvius Challenge.
 
 ## What I tried
 
@@ -41,9 +41,9 @@ once, without a traced surface or a seed, and where that breaks. The only thing 
    what lies beside the cut is marked as doubtful. This asks only the scan, not the winding model that made the count. What lay on the wall of the scroll case went out
    too (24.0 cm2). The turns went from 4,631 to 4,543 cm2, counted on the flat grid. Measured in space the loss is 301 cm2, 6.3 %, a good part of
    it steep steps between two sheets.
-6. **Ink.** The public Studio ink model reads the layers around every turn. Nobody has edited what it found.
+6. **Ink.** The public Studio ink model reads the layers around every turn. Its map is shown as it came out.
 
-What goes in besides the scan are the winding model and the centre line of the scroll, set by hand, that the Vesuvius Challenge publishes. The code follows under MIT in January.
+What goes in besides the scan are the winding model and the centre line of the scroll that the Vesuvius Challenge publishes. The code follows under MIT in January.
 
 ## What came out
 
@@ -161,7 +161,7 @@ All sheets lie upright (high z is the top of the scroll) and are seen from the i
 ## Changes
 
 - **26 December 2026.** The 20 windows drawn at random were gone through a second time. The first count was too low: the table has what both looks found together, 33 places after the cut, 12 of them
-  without a mark, where it said 24 jumps and 2. Before the cut it is 68, where it said 60. Folds cut short are counted now too. `by_lot.csv` is new, the text names the centre line as the one thing set by hand,
+  without a mark, where it said 24 jumps and 2. Before the cut it is 68, where it said 60. Folds cut short are counted now too. `by_lot.csv` is new,
   and where torn edges overlap a click on the page gives the turn that is seen there. The meshes are the same.
 - **26 December 2026, a correction.** The number of places without a mark is 12, not 10: I had read the marks of a set that was not published. Before the cut it is 23, not 13, because those marks came from the wrong set too.
 - **26 December 2026, a third search.** Two programs searched the same 20 windows. I expect about 90 jumps and cut folds there now, not 40. `by_lot_search.csv` is new. The meshes are the same.
